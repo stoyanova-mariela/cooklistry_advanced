@@ -52,9 +52,25 @@ class RegistrationForm(UserCreationForm):
 
 
 class ProfileEditForm(forms.ModelForm):
+    username = forms.CharField(
+        label='Username',
+        disabled=True,
+        required=False,
+        help_text='Your username cannot be changed here.',
+        widget=forms.TextInput(
+            attrs={'class': 'form-control'}
+        )
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        if self.instance.user_id:
+            self.fields['username'].initial = self.instance.user.username
+
     class Meta:
         model = Profile
-        fields = ['bio', 'profile_picture', 'favourite_cuisine']
+        fields = ['username', 'bio', 'profile_picture', 'favourite_cuisine']
 
         labels = {
             'bio': 'About Me',
