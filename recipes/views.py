@@ -22,10 +22,7 @@ class CategoryCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
     success_url = reverse_lazy('recipes:category_list')
 
     def test_func(self):
-        return (
-            self.request.user.is_superuser
-            or self.request.user.groups.filter(name='Recipe Editors').exists()
-        )
+        return self.request.user.is_superuser
 
 
 class CategoryListView(ListView):
@@ -41,10 +38,7 @@ class CategoryUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
     success_url = reverse_lazy('recipes:category_list')
 
     def test_func(self):
-        return (
-            self.request.user.is_superuser
-            or self.request.user.groups.filter(name='Recipe Editors').exists()
-        )
+        return self.request.user.is_superuser
 
 
 class CategoryDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
@@ -53,10 +47,7 @@ class CategoryDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     success_url = reverse_lazy('recipes:category_list')
 
     def test_func(self):
-        return (
-            self.request.user.is_superuser
-            or self.request.user.groups.filter(name='Recipe Editors').exists()
-        )
+        return self.request.user.is_superuser
 
     def form_valid(self, form):
         try:
@@ -159,7 +150,11 @@ class RecipeUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
 
     def test_func(self):
         recipe = self.get_object()
-        return recipe.owner == self.request.user
+        user = self.request.user
+        return (
+            recipe.owner == user
+            or user.has_perm('recipes.change_recipe')
+        )
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -189,4 +184,8 @@ class RecipeDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
 
     def test_func(self):
         recipe = self.get_object()
-        return recipe.owner == self.request.user
+        user = self.request.user
+        return (
+            recipe.owner == user
+            or user.has_perm('recipes.delete_recipe')
+        )

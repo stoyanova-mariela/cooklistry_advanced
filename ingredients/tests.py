@@ -42,6 +42,11 @@ class IngredientViewTests(TestCase):
             Group.objects.get(name='Recipe Editors')
         )
 
+        self.admin = User.objects.create_superuser(
+            username='admin',
+            password='StrongAdminPassword123!',
+        )
+
         self.ingredient = Ingredient.objects.create(
             name='Milk',
             default_unit='ml',
@@ -89,8 +94,8 @@ class IngredientViewTests(TestCase):
         self.ingredient.refresh_from_db()
         self.assertEqual(self.ingredient.name, 'Milk')
 
-    def test_recipe_editor_can_manage_ingredients(self):
-        self.client.force_login(self.editor)
+    def test_superuser_can_manage_ingredients(self):
+        self.client.force_login(self.admin)
 
         response = self.client.post(
             self.add_url,
@@ -119,3 +124,19 @@ class IngredientViewTests(TestCase):
         response = self.client.post(self.delete_url)
         self.assertRedirects(response, self.list_url)
         self.assertFalse(Ingredient.objects.filter(pk=self.ingredient.pk).exists())
+
+    def test_recipe_editor_cannot_manage_ingredients(self):
+        self.client.force_login(self.editor)
+
+        for url in [
+            self.add_url,
+            self.edit_url,
+            self.delete_url,
+        ]:
+            with self.subTest(url=url):
+                self.assertEqual(self.client.get(url).status_code, 403)
+                self.assertEqual(self.client.post(url, self.valid_data).status_code, 403)
+
+        self.assertEqual(Ingredient.objects.count(), 1)
+        self.ingredient.refresh_from_db()
+        self.assertEqual(self.ingredient.name, 'Milk')

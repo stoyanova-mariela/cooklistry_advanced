@@ -11,7 +11,7 @@ from ingredients.forms import IngredientForm
 
 class IngredientManagementMixin(LoginRequiredMixin, UserPassesTestMixin):
     def test_func(self):
-        return (self.request.user.is_superuser or self.request.user.groups.filter(name='Recipe Editors').exists())
+        return self.request.user.is_superuser
 
 
 class IngredientCreateView(IngredientManagementMixin, CreateView):

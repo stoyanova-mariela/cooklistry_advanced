@@ -1,5 +1,7 @@
 {% extends 'base.html' %}
 
+{% load account_tags %}
+
 {% block content %}
 <div class="container py-5">
     <div class="row justify-content-center">
@@ -33,6 +35,19 @@
                     <div class="mb-3">
                         <strong>Username:</strong>
                         <p>{{ profile.user.username }}</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <strong>Account Role:</strong>
+                        {% if user.is_superuser %}
+                            <span class="badge bg-danger">Administrator</span>
+                        {% elif user|has_group:"Recipe Editors" %}
+                            <span class="badge bg-primary">Recipe Editor</span>
+                        {% elif user|has_group:"Regular Users" %}
+                            <span class="badge bg-success">Regular User</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Member</span>
+                        {% endif %}
                     </div>
 
                     <div class="mb-3">

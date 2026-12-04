@@ -1,5 +1,5 @@
 from django.test import TestCase
-from django.contrib.auth.models import User
+from django.contrib.auth.models import User, Group
 from django.core.exceptions import ValidationError
 from django.urls import reverse
 from ingredients.models import Ingredient
@@ -92,6 +92,15 @@ class RecipeViewTests(TestCase):
         self.other_user = User.objects.create_user(
             username='otheruser',
             password='StrongPassword456!',
+        )
+
+        self.editor = User.objects.create_user(
+            username='recipeeditor',
+            password='StrongPassword789!',
+        )
+
+        self.editor.groups.add(
+            Group.objects.get(name='Recipe Editors')
         )
 
         self.category = Category.objects.create(
@@ -234,6 +243,42 @@ class RecipeViewTests(TestCase):
         self.assertEqual(self.recipe.title, 'Chocolate Cake')
         self.assertEqual(self.recipe.owner, self.owner)
         self.assertTrue(Recipe.objects.filter(pk=self.recipe.pk).exists())
+
+    def test_recipe_editor_can_update_another_users_recipe(self):
+        self.client.force_login(self.editor)
+        response = self.client.get(self.edit_url)
+        self.assertEqual(response.status_code, 200)
+
+        data = {
+            **self.valid_data,
+            'recipe_ingredients-INITIAL_FORMS': '1',
+            'recipe_ingredients-0-id': self.recipe_ingredient.pk,
+            'recipe_ingredients-0-recipe': self.recipe.pk,
+            'owner': self.editor.pk,
+        }
+        response = self.client.post(self.edit_url, data)
+
+        self.assertRedirects(response, self.detail_url)
+        self.recipe.refresh_from_db()
+        self.recipe_ingredient.refresh_from_db()
+
+        self.assertEqual(self.recipe.title, 'Vanilla Cake')
+        self.assertEqual(self.recipe.owner, self.owner)
+        self.assertEqual(self.recipe_ingredient.quantity, 100)
+
+    def test_recipe_editor_can_delete_another_users_recipe(self):
+        self.client.force_login(self.editor)
+        response = self.client.get(self.delete_url)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, 'recipes/recipe_confirm_delete.html',)
+
+        self.assertTrue(Recipe.objects.filter(pk=self.recipe.pk).exists())
+        response = self.client.post(self.delete_url)
+
+        self.assertRedirects(response, self.list_url)
+        self.assertFalse(Recipe.objects.filter(pk=self.recipe.pk).exists())
+        self.assertFalse(RecipeIngredient.objects.filter(pk=self.recipe_ingredient.pk).exists())
 
     def test_recipe_search_filter_and_sort(self):
         other_category = Category.objects.create(
