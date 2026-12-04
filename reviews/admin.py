@@ -9,3 +9,6 @@ class ReviewAdmin(admin.ModelAdmin):
     search_fields = ('author__username', 'recipe__title', 'comment')
     readonly_fields = ('created_at', 'updated_at')
     ordering = ('-created_at',)
+    list_per_page = 25
+    list_select_related = ('author', 'recipe')
+    autocomplete_fields = ('author', 'recipe')
