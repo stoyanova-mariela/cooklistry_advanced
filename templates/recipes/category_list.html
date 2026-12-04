@@ -1,5 +1,4 @@
 {% extends 'base.html' %}
-{% load account_tags %}
 
 {% block title %}Categories | Cooklistry{% endblock %}
 
@@ -12,7 +11,7 @@
         </p>
     </div>
 
-    {% if user.is_superuser or user|has_group:"Recipe Editors" %}
+    {% if user.is_superuser %}
         <a href="{% url 'recipes:category_add' %}" class="btn btn-success">
             + Add Category
         </a>
@@ -37,7 +36,7 @@
                             No description available.
                         </p>
                     {% endif %}
-                    {% if user.is_superuser or user|has_group:"Recipe Editors" %}
+                    {% if user.is_superuser %}
                         <div class="d-flex gap-2 mt-3">
                             <a href="{% url 'recipes:category_edit' category.pk %}" class="btn btn-outline-success btn-sm">Edit</a>
                             <a href="{% url 'recipes:category_delete' category.pk %}" class="btn btn-outline-danger btn-sm">Delete</a>
@@ -51,7 +50,7 @@
             <div class="text-center bg-white rounded shadow-sm p-5">
                 <h2 class="h4 mb-3">No categories yet!</h2>
 
-                {% if user.is_superuser or user|has_group:"Recipe Editors" %}
+                {% if user.is_superuser %}
                     <p class="text-muted mb-4">
                         Start organizing your recipes by creating your first category.
                     </p>

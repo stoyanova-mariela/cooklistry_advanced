@@ -53,6 +53,14 @@ class ProfileUpdateView(LoginRequiredMixin, UpdateView):
     context_object_name = 'profile'
     success_url = reverse_lazy('accounts:profile_detail')
 
+    def form_valid(self, form):
+        with transaction.atomic():
+            user = self.request.user
+            user.first_name = form.cleaned_data['first_name']
+            user.last_name = form.cleaned_data['last_name']
+            user.save(update_fields=['first_name', 'last_name'])
+            return super().form_valid(form)
+
     def get_object(self, queryset=None):
         return Profile.objects.get(user=self.request.user)
 

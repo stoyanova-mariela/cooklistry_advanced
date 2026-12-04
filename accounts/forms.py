@@ -62,15 +62,29 @@ class ProfileEditForm(forms.ModelForm):
         )
     )
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+    first_name = forms.CharField(
+        max_length=150,
+        required=False,
+        label='First Name',
+        widget=forms.TextInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Enter your first name',
+        }),
+    )
 
-        if self.instance.user_id:
-            self.fields['username'].initial = self.instance.user.username
+    last_name = forms.CharField(
+        max_length=150,
+        required=False,
+        label='Last Name',
+        widget=forms.TextInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Enter your last name',
+        }),
+    )
 
     class Meta:
         model = Profile
-        fields = ['username', 'bio', 'profile_picture', 'favourite_cuisine']
+        fields = ['username', 'first_name', 'last_name', 'bio', 'profile_picture', 'favourite_cuisine']
 
         labels = {
             'bio': 'About Me',
@@ -91,6 +105,13 @@ class ProfileEditForm(forms.ModelForm):
                 'placeholder': 'e.g. Italian, Bulgarian, Japanese',
             }),
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance.pk:
+            self.initial['username'] = self.instance.user.username
+            self.initial['first_name'] = self.instance.user.first_name
+            self.initial['last_name'] = self.instance.user.last_name
 
     def clean_favourite_cuisine(self):
         cuisine = self.cleaned_data['favourite_cuisine'].strip()
