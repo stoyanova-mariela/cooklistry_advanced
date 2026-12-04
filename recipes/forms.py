@@ -41,7 +41,7 @@ class RecipeForm(forms.ModelForm):
             'description': forms.Textarea(attrs={'placeholder': 'Enter a short description', 'rows': 3, 'class': 'form-control',}),
             'instructions': forms.Textarea(attrs={'placeholder': 'Enter cooking instructions', 'rows': 5, 'class': 'form-control',}),
             'preparation_time': forms.NumberInput(attrs={'placeholder': 'Preparation time in minutes', 'min': 1, 'class': 'form-control',}),
-            'servings': forms.NumberInput(attrs={'placeholder': 'Number of servings', 'min': 1, 'class': 'form-control',}),
+            'servings': forms.NumberInput(attrs={'placeholder': 'Number of servings', 'min': 1, 'max': 100, 'class': 'form-control',}),
             'difficulty': forms.Select(attrs={'class': 'form-select',}),
             'category': forms.Select(attrs={'class': 'form-select',}),
         }

@@ -96,6 +96,7 @@ class ProfileEditForm(forms.ModelForm):
                 'class': 'form-control',
                 'placeholder': 'Tell us something about yourself...',
                 'rows': 4,
+                'maxlength': 1000,
             }),
             'profile_picture': forms.ClearableFileInput(attrs={
                 'class': 'form-control',
@@ -112,6 +113,23 @@ class ProfileEditForm(forms.ModelForm):
             self.initial['username'] = self.instance.user.username
             self.initial['first_name'] = self.instance.user.first_name
             self.initial['last_name'] = self.instance.user.last_name
+
+    def clean_profile_picture(self):
+        picture = self.cleaned_data.get('profile_picture')
+        uploaded_picture = self.files.get(self.add_prefix('profile_picture'))
+
+        if uploaded_picture and uploaded_picture.size > 5 * 1024 * 1024:
+            raise forms.ValidationError('Profile picture must not exceed 5 MB.')
+
+        return picture
+
+    def clean_bio(self):
+        bio = self.cleaned_data['bio'].strip()
+
+        if len(bio) > 1000:
+            raise forms.ValidationError('Bio must not exceed 1000 characters.')
+
+        return bio
 
     def clean_favourite_cuisine(self):
         cuisine = self.cleaned_data['favourite_cuisine'].strip()

@@ -1,4 +1,4 @@
-from django.core.validators import MaxLengthValidator, MinValueValidator
+from django.core.validators import MaxLengthValidator, MinValueValidator, MaxValueValidator
 from django.db import models
 
 from ingredients.models import Ingredient
@@ -33,7 +33,7 @@ class Recipe(models.Model):
     description = models.TextField(blank=True, validators=[MaxLengthValidator(300)])
     instructions = models.TextField(validators=[MaxLengthValidator(1000)])
     preparation_time = models.PositiveIntegerField(validators=[MinValueValidator(1)])
-    servings = models.PositiveIntegerField(validators=[MinValueValidator(1)])
+    servings = models.PositiveIntegerField(validators=[MinValueValidator(1), MaxValueValidator(100),])
     difficulty = models.CharField(choices=Difficulty.choices, max_length=6)
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name='recipes')
     ingredients = models.ManyToManyField(Ingredient, through='RecipeIngredient')
