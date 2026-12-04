@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% load recipe_extras %}
+{% load l10n %}
 
 {% block title %}{{ recipe.title }} | Cooklistry{% endblock %}
 
@@ -49,13 +50,51 @@
 
                 <hr>
 
+                <div class="border rounded p-3 mb-4">
+                    <h5 class="mb-3">Serving Calculator</h5>
+
+                    <label for="servings-input" class="form-label">
+                        Number of servings
+                    </label>
+
+                    <div class="d-flex flex-wrap gap-2">
+                        <input type="number"
+                               id="servings-input"
+                               class="form-control"
+                               style="max-width: 120px;"
+                               value="{{ recipe.servings|unlocalize }}"
+                               data-original-servings="{{ recipe.servings|unlocalize }}"
+                               min="1"
+                               max="100"
+                               step="1">
+
+                        <button type="button"
+                                id="reset-servings"
+                                class="btn btn-outline-success">
+                            Reset
+                        </button>
+                    </div>
+
+                    <small class="text-muted">
+                        Ingredient quantities adjust automatically.
+                    </small>
+
+                    <div id="servings-error"
+                         class="text-danger small"
+                         aria-live="polite"></div>
+                </div>
+
                 <h4 class="mb-3">Ingredients</h4>
 
                 <ul class="list-group mb-4">
                     {% for item in recipe.recipe_ingredients.all %}
                         <li class="list-group-item">
                             {{ item.ingredient.name }}
-                            — {{ item.quantity }}
+                            —
+                            <span class="ingredient-quantity"
+                                  data-original-quantity="{{ item.quantity|unlocalize }}">
+                                {{ item.quantity }}
+                            </span>
                             {{ item.get_unit_display }}
                         </li>
                     {% empty %}
@@ -176,4 +215,41 @@
 
     </div>
 </div>
+
+    <script>
+    const servingsInput = document.getElementById('servings-input');
+    const resetButton = document.getElementById('reset-servings');
+    const servingsError = document.getElementById('servings-error');
+
+    const originalServings = Number(servingsInput.dataset.originalServings);
+
+    const quantities = document.querySelectorAll('.ingredient-quantity');
+
+    function updateQuantities() {
+        const newServings = servingsInput.valueAsNumber;
+
+        if (!servingsInput.checkValidity() ||
+            !Number.isInteger(newServings)) {
+            servingsError.textContent = 'Please enter a whole number between 1 and 100.';
+            return;
+        }
+
+        servingsError.textContent = '';
+
+        const ratio = newServings / originalServings;
+
+        quantities.forEach(quantity => {
+            const originalQuantity = Number(quantity.dataset.originalQuantity);
+            const newQuantity = originalQuantity * ratio;
+            quantity.textContent = Number(newQuantity.toFixed(3));
+        });
+    }
+
+    servingsInput.addEventListener('input', updateQuantities);
+
+    resetButton.addEventListener('click', () => {
+        servingsInput.value = originalServings;
+        updateQuantities();
+    });
+</script>
 {% endblock %}
