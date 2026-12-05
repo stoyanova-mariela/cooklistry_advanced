@@ -242,9 +242,11 @@
                             </div>
                         </div>
                     {% empty %}
-                        <p class="text-muted">
-                            Be the first to review this recipe!
-                        </p>
+                        {% if user.is_authenticated and recipe.owner != user %}
+                            <p class="text-muted">
+                                Be the first to review this recipe!
+                            </p>
+                        {% endif %}
                     {% endfor %}
 
                 </div>
