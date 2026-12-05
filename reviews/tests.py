@@ -191,3 +191,19 @@ class ReviewTests(TestCase):
         self.assertRedirects(response, self.detail_url)
         self.assertFalse(Review.objects.filter(pk=review.pk).exists())
 
+    def test_recipe_owner_cannot_access_review_form(self):
+        self.client.force_login(self.other_user)
+        response = self.client.get(self.add_url)
+        self.assertEqual(response.status_code, 403)
+
+    def test_recipe_owner_cannot_review_own_recipe(self):
+        self.client.force_login(self.other_user)
+        response = self.client.post(self.add_url, self.valid_data,)
+        self.assertEqual(response.status_code, 403)
+
+        self.assertFalse(
+            Review.objects.filter(
+                author=self.other_user,
+                recipe=self.recipe,
+            ).exists()
+        )

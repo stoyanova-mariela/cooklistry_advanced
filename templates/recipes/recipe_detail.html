@@ -159,7 +159,11 @@
                     {% endif %}
 
                     {% if user.is_authenticated %}
-                        {% if not has_reviewed %}
+                        {% if recipe.owner == user %}
+                            <p class="text-muted">
+                                You cannot review your own recipe.
+                            </p>
+                        {% elif not has_reviewed %}
                             <a href="{% url 'reviews:review_add' recipe.pk %}"
                                class="btn btn-success mb-4">
                                 Add Review

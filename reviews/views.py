@@ -2,7 +2,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.views.generic import CreateView, UpdateView, DeleteView
-
+from django.core.exceptions import PermissionDenied
 from recipes.models import Recipe
 from reviews.forms import ReviewForm
 from reviews.models import Review
@@ -14,7 +14,10 @@ class ReviewCreateView(LoginRequiredMixin, CreateView):
     template_name = 'reviews/review_create.html'
 
     def dispatch(self, request, *args, **kwargs):
-        self.recipe = get_object_or_404(Recipe, pk=self.kwargs['recipe_pk'])
+        self.recipe = get_object_or_404(Recipe, pk=self.kwargs['recipe_pk'],)
+        if request.user.is_authenticated and self.recipe.owner_id == request.user.pk:
+            raise PermissionDenied('You cannot review your own recipe.')
+
         return super().dispatch(request, *args, **kwargs)
 
     def form_valid(self, form):
