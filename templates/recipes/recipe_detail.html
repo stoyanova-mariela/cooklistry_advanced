@@ -5,260 +5,284 @@
 {% block title %}{{ recipe.title }} | Cooklistry{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-lg-9">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
 
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
 
-                <h1 class="mb-3">{{ recipe.title }}</h1>
+                    <h1 class="mb-3">{{ recipe.title }}</h1>
 
-                {% if recipe.image %}
-                    <div class="mb-4">
-                        <img src="{{ recipe.image.url }}"
-                             alt="{{ recipe.title }}"
-                             class="img-fluid rounded shadow-sm w-100"
-                             style="max-height: 450px; object-fit: cover;">
-                    </div>
-                {% endif %}
+                    {% if recipe.image %}
+                        <div class="mb-4">
+                            <img src="{{ recipe.image.url }}"
+                                 alt="{{ recipe.title }}"
+                                 class="img-fluid rounded shadow-sm w-100"
+                                 style="max-height: 450px; object-fit: cover;">
+                        </div>
+                    {% endif %}
 
-                <p class="text-muted">
-                    Category: {{ recipe.category.name }}
-                </p>
-
-                {% if recipe.owner %}
                     <p class="text-muted">
-                        Created by:
-                        <strong>{{ recipe.owner.username }}</strong>
+                        Category: {{ recipe.category.name }}
                     </p>
-                {% else %}
-                    <p class="text-muted">
-                        Created by: Unknown
-                    </p>
-                {% endif %}
 
-                {% if recipe.description %}
-                    <p class="lead">
-                        {{ recipe.description }}
-                    </p>
-                {% endif %}
+                    {% if recipe.owner %}
+                        <p class="text-muted">
+                            Created by:
+                            <strong>{{ recipe.owner.username }}</strong>
+                        </p>
+                    {% else %}
+                        <p class="text-muted">
+                            Created by: Unknown
+                        </p>
+                    {% endif %}
 
-                <div class="d-flex flex-wrap gap-3 mb-4">
+                    {% if recipe.description %}
+                        <p class="lead">
+                            {{ recipe.description }}
+                        </p>
+                    {% endif %}
+
+                    <div class="d-flex flex-wrap gap-3 mb-4">
                     <span class="badge bg-success">
                         {{ recipe.get_difficulty_display }}
                     </span>
 
-                    <span class="badge bg-secondary">
+                        <span class="badge bg-secondary">
                         {{ recipe.preparation_time|minutes_to_hours }}
                     </span>
 
-                    <span class="badge bg-info text-dark">
+                        <span class="badge bg-info text-dark">
                         {{ recipe.servings }} servings
                     </span>
-                </div>
-
-                <hr>
-
-                <div class="border rounded p-3 mb-4">
-                    <h5 class="mb-3">Serving Calculator</h5>
-
-                    <label for="servings-input" class="form-label">
-                        Number of servings
-                    </label>
-
-                    <div class="d-flex flex-wrap gap-2">
-                        <input type="number"
-                               id="servings-input"
-                               class="form-control"
-                               style="max-width: 120px;"
-                               value="{{ recipe.servings|unlocalize }}"
-                               data-original-servings="{{ recipe.servings|unlocalize }}"
-                               min="1"
-                               max="100"
-                               step="1">
-
-                        <button type="button"
-                                id="reset-servings"
-                                class="btn btn-outline-success">
-                            Reset
-                        </button>
                     </div>
 
-                    <small class="text-muted">
-                        Ingredient quantities adjust automatically.
-                    </small>
+                    <hr>
 
-                    <div id="servings-error"
-                         class="text-danger small"
-                         aria-live="polite"></div>
-                </div>
+                    <div class="border rounded p-3 mb-4">
+                        <h5 class="mb-3">Serving Calculator</h5>
 
-                <h4 class="mb-3">Ingredients</h4>
+                        <label for="servings-input" class="form-label">
+                            Number of servings
+                        </label>
 
-                <ul class="list-group mb-4">
-                    {% for item in recipe.recipe_ingredients.all %}
-                        <li class="list-group-item">
-                            {{ item.ingredient.name }}
-                            —
-                            <span class="ingredient-quantity"
-                                  data-original-quantity="{{ item.quantity|unlocalize }}">
+                        <div class="d-flex flex-wrap gap-2">
+                            <input type="number"
+                                   id="servings-input"
+                                   class="form-control"
+                                   style="max-width: 120px;"
+                                   value="{{ recipe.servings|unlocalize }}"
+                                   data-original-servings="{{ recipe.servings|unlocalize }}"
+                                   min="1"
+                                   max="100"
+                                   step="1">
+
+                            <button type="button"
+                                    id="reset-servings"
+                                    class="btn btn-outline-success">
+                                Reset
+                            </button>
+                        </div>
+
+                        <small class="text-muted">
+                            Ingredient quantities adjust automatically.
+                        </small>
+
+                        <div id="servings-error"
+                             class="text-danger small"
+                             aria-live="polite"></div>
+                    </div>
+
+                    <h4 class="mb-3">Ingredients</h4>
+
+                    <ul class="list-group mb-4">
+                        {% for item in recipe.recipe_ingredients.all %}
+                            <li class="list-group-item">
+                                {{ item.ingredient.name }}
+                                —
+                                <span class="ingredient-quantity"
+                                      data-original-quantity="{{ item.quantity|unlocalize }}">
                                 {{ item.quantity }}
                             </span>
-                            {{ item.get_unit_display }}
-                        </li>
-                    {% empty %}
-                        <li class="list-group-item text-muted">
-                            No ingredients added.
-                        </li>
-                    {% endfor %}
-                </ul>
+                                {{ item.get_unit_display }}
+                            </li>
+                        {% empty %}
+                            <li class="list-group-item text-muted">
+                                No ingredients added.
+                            </li>
+                        {% endfor %}
+                    </ul>
 
-                <h4 class="mb-3">Cooking Instructions</h4>
+                    <h4 class="mb-3">Cooking Instructions</h4>
 
-                <p class="mb-4">
-                    {{ recipe.instructions|linebreaks }}
-                </p>
-
-                <div class="d-flex flex-wrap gap-2">
-                    {% if user.is_authenticated %}
-                        {% if recipe.owner == user or perms.recipes.change_recipe %}
-                            <a href="{% url 'recipes:recipe_edit' recipe.pk %}" class="btn btn-warning">Edit Recipe</a>
-                        {% endif %}
-                        {% if recipe.owner == user or perms.recipes.delete_recipe %}
-                            <a href="{% url 'recipes:recipe_delete' recipe.pk %}" class="btn btn-danger">Delete Recipe</a>
-                        {% endif %}
-                    {% endif %}
-
-                    <a href="{% url 'recipes:recipe_list' %}" class="btn btn-outline-success">Back to Recipes</a>
-                </div>
-
-            </div>
-        </div>
-
-        <div class="card shadow-sm mt-4">
-            <div class="card-body p-4">
-
-                <h3 class="mb-3">Reviews</h3>
-
-                {% if review_count %}
-                    <div class="mb-4">
-                        <h4 class="text-warning">
-                            ★ {{ average_rating|floatformat:1 }}/5
-                        </h4>
-
-                        <p class="text-muted">
-                            {{ review_count }} review{{ review_count|pluralize }}
-                        </p>
-                    </div>
-                {% else %}
-                    <p class="text-muted">
-                        This recipe has not been rated yet.
+                    <p class="mb-4">
+                        {{ recipe.instructions|linebreaks }}
                     </p>
-                {% endif %}
 
-                {% if user.is_authenticated %}
-                    {% if not has_reviewed %}
-                        <a href="{% url 'reviews:review_add' recipe.pk %}"
-                           class="btn btn-success mb-4">
-                            Add Review
-                        </a>
+                    <div class="d-flex flex-wrap gap-2">
+                        {% if user.is_authenticated %}
+                            {% if recipe.owner == user or perms.recipes.change_recipe %}
+                                <a href="{% url 'recipes:recipe_edit' recipe.pk %}" class="btn btn-warning">Edit
+                                    Recipe</a>
+                            {% endif %}
+                            {% if recipe.owner == user or perms.recipes.delete_recipe %}
+                                <a href="{% url 'recipes:recipe_delete' recipe.pk %}" class="btn btn-danger">Delete
+                                    Recipe</a>
+                            {% endif %}
+                        {% endif %}
+
+                        <a href="{% url 'recipes:recipe_list' %}" class="btn btn-outline-success">Back to Recipes</a>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="card shadow-sm mt-4">
+                <div class="card-body p-4">
+
+                    <h3 class="mb-3">Reviews</h3>
+
+                    {% if review_count %}
+                        <div class="mb-4">
+                            <h4 class="text-warning">
+                                ★ {{ average_rating|floatformat:1 }}/5
+                            </h4>
+
+                            <p class="text-muted">
+                                {{ review_count }} review{{ review_count|pluralize }}
+                            </p>
+                        </div>
                     {% else %}
                         <p class="text-muted">
-                            You have already reviewed this recipe.
+                            This recipe has not been rated yet.
                         </p>
                     {% endif %}
-                {% else %}
-                    <p class="text-muted">
-                        Log in to leave a review.
-                    </p>
-                {% endif %}
 
-                {% for review in reviews %}
-                    <div class="card mb-3">
-                        <div class="card-body">
+                    {% if user.is_authenticated %}
+                        {% if not has_reviewed %}
+                            <a href="{% url 'reviews:review_add' recipe.pk %}"
+                               class="btn btn-success mb-4">
+                                Add Review
+                            </a>
+                        {% else %}
+                            <p class="text-muted">
+                                You have already reviewed this recipe.
+                            </p>
+                        {% endif %}
+                    {% else %}
+                        <p class="text-muted">
+                            Log in to leave a review.
+                        </p>
+                    {% endif %}
 
-                            <div class="d-flex justify-content-between">
-                                <strong>{{ review.author.username }}</strong>
+                    {% for review in reviews %}
+                        <div class="card mb-3">
+                            <div class="card-body">
 
-                                <small class="text-muted">
-                                    {{ review.created_at|date:"d M Y" }}
-                                </small>
-                            </div>
+                                <div class="d-flex justify-content-between align-items-center">
 
-                            <div class="text-warning fs-5 my-2">
-                                {% for star in "12345" %}
-                                    {% if forloop.counter <= review.rating %}
-                                        ★
-                                    {% else %}
-                                        ☆
-                                    {% endif %}
-                                {% endfor %}
-                            </div>
+                                    <div class="d-flex align-items-center gap-2">
 
-                            <p>{{ review.comment|linebreaksbr }}</p>
+                                        {% if review.author.profile.profile_picture %}
+                                            <img src="{{ review.author.profile.profile_picture.url }}"
+                                                 alt="{{ review.author.username }}"
+                                                 class="rounded-circle"
+                                                 style="width: 45px; height: 45px; object-fit: cover;"
+                                                 loading="lazy">
+                                        {% else %}
+                                            <div class="rounded-circle bg-success text-white
+                        d-flex align-items-center justify-content-center"
+                                                 style="width: 45px; height: 45px;">
+                                                <strong>
+                                                    {{ review.author.username|first|upper }}
+                                                </strong>
+                                            </div>
+                                        {% endif %}
 
-                            {% if user.is_authenticated and review.author == user %}
-                                <div class="d-flex gap-2">
-                                    <a href="{% url 'reviews:review_edit' review.pk %}"
-                                       class="btn btn-sm btn-warning">
-                                        Edit
-                                    </a>
+                                        <strong>{{ review.author.username }}</strong>
 
-                                    <a href="{% url 'reviews:review_delete' review.pk %}"
-                                       class="btn btn-sm btn-danger">
-                                        Delete
-                                    </a>
+                                    </div>
+
+                                    <small class="text-muted">
+                                        {{ review.created_at|date:"d M Y" }}
+                                    </small>
+
                                 </div>
-                            {% endif %}
 
+                                <div class="text-warning fs-5 my-2">
+                                    {% for star in "12345" %}
+                                        {% if forloop.counter <= review.rating %}
+                                            ★
+                                        {% else %}
+                                            ☆
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+
+                                <p>{{ review.comment|linebreaksbr }}</p>
+
+                                {% if user.is_authenticated and review.author == user %}
+                                    <div class="d-flex gap-2">
+                                        <a href="{% url 'reviews:review_edit' review.pk %}"
+                                           class="btn btn-sm btn-warning">
+                                            Edit
+                                        </a>
+
+                                        <a href="{% url 'reviews:review_delete' review.pk %}"
+                                           class="btn btn-sm btn-danger">
+                                            Delete
+                                        </a>
+                                    </div>
+                                {% endif %}
+
+                            </div>
                         </div>
-                    </div>
-                {% empty %}
-                    <p class="text-muted">
-                        Be the first to review this recipe!
-                    </p>
-                {% endfor %}
+                    {% empty %}
+                        <p class="text-muted">
+                            Be the first to review this recipe!
+                        </p>
+                    {% endfor %}
 
+                </div>
             </div>
-        </div>
 
+        </div>
     </div>
-</div>
 
     <script>
-    const servingsInput = document.getElementById('servings-input');
-    const resetButton = document.getElementById('reset-servings');
-    const servingsError = document.getElementById('servings-error');
+        const servingsInput = document.getElementById('servings-input');
+        const resetButton = document.getElementById('reset-servings');
+        const servingsError = document.getElementById('servings-error');
 
-    const originalServings = Number(servingsInput.dataset.originalServings);
+        const originalServings = Number(servingsInput.dataset.originalServings);
 
-    const quantities = document.querySelectorAll('.ingredient-quantity');
+        const quantities = document.querySelectorAll('.ingredient-quantity');
 
-    function updateQuantities() {
-        const newServings = servingsInput.valueAsNumber;
+        function updateQuantities() {
+            const newServings = servingsInput.valueAsNumber;
 
-        if (!servingsInput.checkValidity() ||
-            !Number.isInteger(newServings)) {
-            servingsError.textContent = 'Please enter a whole number between 1 and 100.';
-            return;
+            if (!servingsInput.checkValidity() ||
+                !Number.isInteger(newServings)) {
+                servingsError.textContent = 'Please enter a whole number between 1 and 100.';
+                return;
+            }
+
+            servingsError.textContent = '';
+
+            const ratio = newServings / originalServings;
+
+            quantities.forEach(quantity => {
+                const originalQuantity = Number(quantity.dataset.originalQuantity);
+                const newQuantity = originalQuantity * ratio;
+                quantity.textContent = Number(newQuantity.toFixed(3));
+            });
         }
 
-        servingsError.textContent = '';
+        servingsInput.addEventListener('input', updateQuantities);
 
-        const ratio = newServings / originalServings;
-
-        quantities.forEach(quantity => {
-            const originalQuantity = Number(quantity.dataset.originalQuantity);
-            const newQuantity = originalQuantity * ratio;
-            quantity.textContent = Number(newQuantity.toFixed(3));
+        resetButton.addEventListener('click', () => {
+            servingsInput.value = originalServings;
+            updateQuantities();
         });
-    }
-
-    servingsInput.addEventListener('input', updateQuantities);
-
-    resetButton.addEventListener('click', () => {
-        servingsInput.value = originalServings;
-        updateQuantities();
-    });
-</script>
+    </script>
 {% endblock %}

@@ -97,7 +97,7 @@ class RecipeDetailView(DetailView):
     context_object_name = 'recipe'
 
     def get_queryset(self):
-        return Recipe.objects.select_related('category', 'owner').prefetch_related('recipe_ingredients__ingredient', 'reviews__author')
+        return Recipe.objects.select_related('category', 'owner').prefetch_related('recipe_ingredients__ingredient', 'reviews__author__profile')
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
