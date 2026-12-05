@@ -1,0 +1,140 @@
+openapi: 3.0.3
+info:
+  title: Cooklistry API
+  version: 1.0.0
+  description: REST API for recipes and meal planning.
+paths:
+  /api/recipes/:
+    get:
+      operationId: recipes_list
+      tags:
+      - recipes
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Recipe'
+          description: ''
+  /api/recipes/{id}/:
+    get:
+      operationId: recipes_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - recipes
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recipe'
+          description: ''
+components:
+  schemas:
+    Category:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 50
+        description:
+          type: string
+          maxLength: 300
+      required:
+      - id
+      - name
+    Recipe:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        description:
+          type: string
+          readOnly: true
+        instructions:
+          type: string
+          readOnly: true
+        preparation_time:
+          type: integer
+          readOnly: true
+        servings:
+          type: integer
+          readOnly: true
+        difficulty:
+          type: string
+          readOnly: true
+        owner:
+          type: string
+          readOnly: true
+        category:
+          allOf:
+          - $ref: '#/components/schemas/Category'
+          readOnly: true
+        recipe_ingredients:
+          type: array
+          items:
+            $ref: '#/components/schemas/RecipeIngredient'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - category
+      - created_at
+      - description
+      - difficulty
+      - id
+      - instructions
+      - owner
+      - preparation_time
+      - recipe_ingredients
+      - servings
+      - title
+    RecipeIngredient:
+      type: object
+      properties:
+        ingredient:
+          type: string
+          readOnly: true
+        quantity:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+        unit:
+          type: string
+          readOnly: true
+      required:
+      - ingredient
+      - quantity
+      - unit
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
