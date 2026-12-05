@@ -6,117 +6,95 @@ Cooklistry is a full-stack Django web application for organizing recipes, managi
 
 Developed as an individual exam project for the **SoftUni Python Web — Django Advanced** course, it extends the original Django Basics application with authentication, authorization, a REST API, asynchronous tasks, automated testing, and production deployment.
 
-**Live Demo:** <https://cooklistry.duckdns.org/>
+**Live Demo:** [https://cooklistry.duckdns.org/](https://cooklistry.duckdns.org/)
 
 **API Documentation:** [Swagger UI](https://cooklistry.duckdns.org/api/docs/)
 
 **GitHub Repository:** [stoyanova-mariela/cooklistry_advanced](https://github.com/stoyanova-mariela/cooklistry_advanced)
 
-------------------------------------------------------------------------
+---
 
 ## Screenshots
 
 The following screenshots demonstrate the main application features and user interface.
 
-> **Screenshot paths:** The links below assume that the image files are stored in `docs/screenshots/` as PNG files. If your actual filenames or folder are different, update the paths to match them.
-
 ### Homepage
 
-![Cooklistry homepage](docs/screenshots/homepage.png)
+![Cooklistry homepage](docs/homepage.png)
 
 ### Recipes and Ingredients
 
-<details>
-<summary>View recipe management screenshots</summary>
-
 **Recipe List**
 
-![Recipe list](docs/screenshots/recipe-list.png)
+![Recipe list](docs/recipe-list.png)
 
 **Recipe Details**
 
-![Recipe details](docs/screenshots/recipe-details.png)
+![Recipe details](docs/recipe-details.png)
 
 **Add Recipe**
 
-![Add recipe](docs/screenshots/add-recipe.png)
+![Add recipe](docs/add-recipe.png)
 
 **Recipe Reviews**
 
-![Recipe reviews](docs/screenshots/recipe-reviews.png)
+![Recipe reviews](docs/recipe-reviews.png)
 
 **Serving Calculator**
 
-![Serving calculator](docs/screenshots/serving-calculator.png)
+![Serving calculator](docs/serving-calculator.png)
 
 **Categories**
 
-![Categories](docs/screenshots/categories.png)
+![Categories](docs/categories.png)
 
 **Ingredients**
 
-![Ingredients](docs/screenshots/ingredients.png)
-
-</details>
+![Ingredients](docs/ingredients.png)
 
 ### Meal Planning
 
-<details>
-<summary>View meal planning screenshots</summary>
-
 **My Meal Plans**
 
-![My meal plans](docs/screenshots/my-meal-plans.png)
+![My meal plans](docs/meal-plans.png)
 
 **Meal Plan Details**
 
-![Meal plan details](docs/screenshots/meal-plan-details.png)
-
-</details>
+![Meal plan details](docs/meal-plan-details.png)
 
 ### User Profiles
 
-<details>
-<summary>View profile management screenshots</summary>
-
 **User Profile**
 
-![User profile](docs/screenshots/user-profile.png)
+![User profile](docs/profile.png)
 
 **Edit Profile**
 
-![Edit profile](docs/screenshots/edit-profile.png)
-
-</details>
+![Edit profile](docs/profile-edit.png)
 
 ### Responsive Design
 
-![Responsive design](docs/screenshots/responsive-design.png)
+![Mobile view](docs/mobile-view.png)
 
 ### Administration
 
-![Django administration](docs/screenshots/administration.png)
+![Django administration dashboard](docs/admin-dashboard.png)
 
 ### REST API
 
-<details>
-<summary>View API documentation and response screenshots</summary>
-
 **Swagger UI**
 
-![Swagger UI](docs/screenshots/swagger-ui.png)
+![Swagger UI](docs/swagger.png)
 
 **Recipe List API Response**
 
-![Recipe list API response](docs/screenshots/recipe-list-api-response.png)
+![Recipe list API response](docs/api-recipes-list.png)
 
 **Recipe Detail API Response**
 
-![Recipe detail API response](docs/screenshots/recipe-detail-api-response.png)
+![Recipe detail API response](docs/api-recipe-details.png)
 
-</details>
-
-------------------------------------------------------------------------
+---
 
 ## Features
 
@@ -158,12 +136,12 @@ The following screenshots demonstrate the main application features and user int
 - Responsive Bootstrap interface and customized Django administration.
 - Public read-only recipe API and interactive OpenAPI documentation.
 
-------------------------------------------------------------------------
+---
 
 ## Technology Stack
 
 | Technology                           | Purpose                                                        |
-|--------------------------------------|----------------------------------------------------------------|
+| ------------------------------------ | -------------------------------------------------------------- |
 | Python 3.11                          | Application programming language                               |
 | Django 5.2                           | Web framework, ORM, forms, authentication and administration   |
 | PostgreSQL 17                        | Relational database                                            |
@@ -175,24 +153,24 @@ The following screenshots demonstrate the main application features and user int
 | Cloudinary                           | Production media storage                                       |
 | Docker & Docker Compose              | Containerized application services                             |
 | Gunicorn & Nginx                     | WSGI server and reverse proxy                                  |
-| AWS EC2, DuckDNS, Let’s Encrypt      | Production hosting, domain and HTTPS                           |
+| AWS EC2, DuckDNS, Let's Encrypt      | Production hosting, domain and HTTPS                           |
 | Git & GitHub                         | Version control and source code hosting                        |
 
 See `requirements.txt` for the pinned Python dependencies.
 
-------------------------------------------------------------------------
+---
 
 ## Project Structure
 
 | Django app    | Responsibility                                                                       |
-|---------------|--------------------------------------------------------------------------------------|
+| ------------- | ------------------------------------------------------------------------------------ |
 | `accounts`    | Registration, authentication, user profiles, group assignment and welcome email task |
 | `recipes`     | Recipes, categories, ingredient formsets and REST API                                |
 | `ingredients` | Shared ingredient catalogue and measurement units                                    |
 | `meal_plans`  | Personal weekly meal plans                                                           |
 | `reviews`     | Recipe ratings and reviews                                                           |
 
-``` text
+```text
 cooklistry_advanced/
 ├── accounts/
 ├── cooklistry_advanced/       # Settings, URLs, WSGI and Celery configuration
@@ -216,10 +194,10 @@ cooklistry_advanced/
 
 ## Database Models & Relationships
 
-The project defines seven application models and uses Django’s built-in `User` model.
+The project defines seven application models and uses Django's built-in `User` model.
 
 | Model              | Purpose and relationships                                                                  |
-|--------------------|--------------------------------------------------------------------------------------------|
+| ------------------ | ------------------------------------------------------------------------------------------ |
 | `Profile`          | One-to-one relationship with `User`; additional personal information                       |
 | `Category`         | Recipe classification                                                                      |
 | `Ingredient`       | Reusable ingredient with measurement unit and allergen information                         |
@@ -228,7 +206,7 @@ The project defines seven application models and uses Django’s built-in `User`
 | `MealPlan`         | Foreign key to owner (`User`); many-to-many relationship with `Recipe`                     |
 | `Review`           | Foreign keys to author (`User`) and `Recipe`; rating and comment                           |
 
-``` mermaid
+```mermaid
 erDiagram
     USER ||--|| PROFILE : has
     USER o|--o{ RECIPE : owns
@@ -245,33 +223,33 @@ Unique database constraints prevent duplicate recipe–ingredient pairs and dupl
 
 Recipe image uploads and profile picture uploads are limited to 5 MB. Biography text is limited to 1,000 characters.
 
-------------------------------------------------------------------------
+---
 
 ## User Roles & Permissions
 
 | Application action                                | Guest | Regular User | Recipe Editor | Superuser |
-|---------------------------------------------------|-------|--------------|---------------|-----------|
+| ------------------------------------------------- | ----- | ------------ | ------------- | --------- |
 | Browse public recipes, categories and ingredients | Yes   | Yes          | Yes           | Yes       |
 | Access the read-only recipe API                   | Yes   | Yes          | Yes           | Yes       |
 | Create recipes                                    | No    | Yes          | Yes           | Yes       |
 | Edit/delete own recipes                           | No    | Yes          | Yes           | Yes       |
-| Edit/delete other users’ recipes                  | No    | No           | Yes           | Yes       |
+| Edit/delete other users' recipes                  | No    | No           | Yes           | Yes       |
 | Manage own meal plans and reviews                 | No    | Yes          | Yes           | Yes       |
 | Manage categories and ingredients                 | No    | No           | No            | Yes       |
 | Full Django administration                        | No    | No           | No            | Yes       |
 
-The `Regular Users` and `Recipe Editors` groups are initialized through Django’s `post_migrate` signal. New users are assigned to `Regular Users` by default. A superuser can assign the editor role through Django admin.
+The `Regular Users` and `Recipe Editors` groups are initialized through Django's `post_migrate` signal. New users are assigned to `Regular Users` by default. A superuser can assign the editor role through Django admin.
 
 The groups grant different Django model permissions, while application views enforce ownership and additional access rules. Django administration permissions are separate from frontend ownership rules.
 
-------------------------------------------------------------------------
+---
 
 ## REST API
 
 The public API exposes recipes through read-only class-based endpoints. No authentication is required for these endpoints.
 
 | Method | Endpoint             | Description                                             |
-|--------|----------------------|---------------------------------------------------------|
+| ------ | -------------------- | ------------------------------------------------------- |
 | GET    | `/api/recipes/`      | List recipes                                            |
 | GET    | `/api/recipes/<id>/` | Retrieve an individual recipe; returns 404 if not found |
 | GET    | `/api/schema/`       | OpenAPI schema                                          |
@@ -283,11 +261,11 @@ The generated OpenAPI specification is available in the repository: [schema.yaml
 
 To export or update the local schema:
 
-``` bash
+```bash
 python manage.py spectacular --file schema.yaml --validate
 ```
 
-------------------------------------------------------------------------
+---
 
 ## Asynchronous Processing
 
@@ -295,7 +273,7 @@ Registration saves the new account in a database transaction and schedules `acco
 
 Redis delivers the task to a separate Celery worker, allowing the HTTP request to complete without waiting for email generation.
 
-``` mermaid
+```mermaid
 flowchart LR
     A[Registration] --> B[PostgreSQL commit]
     B --> C[Redis broker]
@@ -303,9 +281,9 @@ flowchart LR
     D --> E[Welcome email output]
 ```
 
-The project currently uses Django’s console email backend. Welcome emails are generated in worker logs for demonstration; they are not delivered to real inboxes. SMTP delivery is not configured.
+The project currently uses Django's console email backend. Welcome emails are generated in worker logs for demonstration; they are not delivered to real inboxes. SMTP delivery is not configured.
 
-------------------------------------------------------------------------
+---
 
 ## Local Installation & Setup
 
@@ -315,7 +293,7 @@ Prerequisites: Git, Docker Engine or Docker Desktop, and Docker Compose v2.
 
 Clone the repository:
 
-``` bash
+```bash
 git clone https://github.com/stoyanova-mariela/cooklistry_advanced.git
 cd cooklistry_advanced
 ```
@@ -324,13 +302,13 @@ Copy the environment template.
 
 **Windows (PowerShell):**
 
-``` powershell
+```powershell
 Copy-Item .env.example .env
 ```
 
 **Linux / macOS:**
 
-``` bash
+```bash
 cp .env.example .env
 ```
 
@@ -338,7 +316,7 @@ Set a strong database password and unique Django secret key in `.env`.
 
 For a local HTTP setup, use:
 
-``` dotenv
+```dotenv
 DJANGO_SECURE_SSL_REDIRECT=False
 DJANGO_SECURE_HSTS_SECONDS=0
 USE_CLOUDINARY=False
@@ -348,22 +326,22 @@ Docker Compose overrides the database and Redis host settings for its internal n
 
 Start the services:
 
-``` bash
+```bash
 docker compose up -d --build
 docker compose ps
 ```
 
-The web service applies migrations and collects static files during startup. The default local Nginx address is <http://127.0.0.1:8080/>.
+The web service applies migrations and collects static files during startup. The default local Nginx address is [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
 
 Create an administrator:
 
-``` bash
+```bash
 docker compose exec web python manage.py createsuperuser
 ```
 
 Stop the services without deleting the persistent data:
 
-``` bash
+```bash
 docker compose down
 ```
 
@@ -375,31 +353,31 @@ Prerequisites: Python 3.11, Git, PostgreSQL, and a running Redis instance for as
 
 Clone the repository as shown above, then create a virtual environment:
 
-``` bash
+```bash
 python -m venv .venv
 ```
 
 **Windows (PowerShell):**
 
-``` powershell
+```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
 **Linux / macOS:**
 
-``` bash
+```bash
 source .venv/bin/activate
 ```
 
 Install dependencies:
 
-``` bash
+```bash
 python -m pip install -r requirements.txt
 ```
 
 Create an empty PostgreSQL database using pgAdmin or `psql`. For example:
 
-``` sql
+```sql
 CREATE DATABASE cooklistry_advanced_db;
 ```
 
@@ -409,13 +387,13 @@ Copy `.env.example` to `.env` and configure the local database, Redis connection
 
 Generate a secret key using:
 
-``` bash
+```bash
 python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
 ```
 
 Example development configuration (replace all placeholder values):
 
-``` dotenv
+```dotenv
 DB_NAME=cooklistry_advanced_db
 DB_USER=your_postgres_user_here
 DB_PASSWORD=your_password_here
@@ -436,47 +414,47 @@ EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend
 
 Prepare the application and start Django:
 
-``` bash
+```bash
 python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver
 ```
 
-Open <http://127.0.0.1:8000/>.
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/).
 
 In a separate terminal with the virtual environment activated, start Celery. On Windows, use the solo pool for local development:
 
-``` powershell
+```powershell
 celery -A cooklistry_advanced worker --loglevel=info --pool=solo
 ```
 
 On Linux / macOS:
 
-``` bash
+```bash
 celery -A cooklistry_advanced worker --loglevel=info --concurrency=1
 ```
 
 Redis must be running at the address configured in `.env` before registration tasks can be processed. On Windows, Redis can run through Docker or WSL.
 
-------------------------------------------------------------------------
+---
 
 ## Getting Started with an Empty Database
 
-1.  Sign in as a superuser and create recipe categories and ingredients.
-2.  Register a regular account, then log in to create recipes using the existing categories and ingredients.
-3.  Create a weekly meal plan by selecting one or more recipes.
-4.  View recipes, use the serving calculator, and add ratings and reviews.
-5.  Assign the `Recipe Editors` group to a test account in Django admin to demonstrate the additional recipe permissions.
+1. Sign in as a superuser and create recipe categories and ingredients.
+2. Register a regular account, then log in to create recipes using the existing categories and ingredients.
+3. Create a weekly meal plan by selecting one or more recipes.
+4. View recipes, use the serving calculator, and add ratings and reviews.
+5. Assign the `Recipe Editors` group to a test account in Django admin to demonstrate the additional recipe permissions.
 
 The groups are initialized automatically during migrations. No fixtures are required; the shared catalogue must be populated before recipes can be created.
 
-------------------------------------------------------------------------
+---
 
 ## Production Deployment
 
-Cooklistry runs on an AWS EC2 Ubuntu server using Docker Compose, Gunicorn, Nginx, PostgreSQL, Redis, and Celery. DuckDNS provides the domain, Let’s Encrypt provides the HTTPS certificate, and Cloudinary stores uploaded production media.
+Cooklistry runs on an AWS EC2 Ubuntu server using Docker Compose, Gunicorn, Nginx, PostgreSQL, Redis, and Celery. DuckDNS provides the domain, Let's Encrypt provides the HTTPS certificate, and Cloudinary stores uploaded production media.
 
-``` mermaid
+```mermaid
 flowchart TD
     A[Browser / API client] -->|HTTPS| B[Nginx]
     B --> C[Gunicorn / Django]
@@ -487,14 +465,14 @@ flowchart TD
     C --> G[Cloudinary media]
 ```
 
-The production Compose override publishes HTTP and HTTPS and mounts the Let’s Encrypt certificate directories. The database, Redis and Gunicorn are not published directly to the host network. Named volumes persist database, Redis, static and local media data.
+The production Compose override publishes HTTP and HTTPS and mounts the Let's Encrypt certificate directories. The database, Redis and Gunicorn are not published directly to the host network. Named volumes persist database, Redis, static and local media data.
 
 Before first deployment, configure the domain/DNS, AWS firewall rules, Docker Compose, valid TLS certificates at the paths expected by `nginx.production.conf`, and a private production `.env`.
 
 Production environment settings include:
 
 | Variable                                     | Production configuration         |
-|----------------------------------------------|----------------------------------|
+| -------------------------------------------- | -------------------------------- |
 | `DJANGO_DEBUG`                               | `False`                          |
 | `DJANGO_ALLOWED_HOSTS`                       | `cooklistry.duckdns.org`         |
 | `DJANGO_CSRF_TRUSTED_ORIGINS`                | `https://cooklistry.duckdns.org` |
@@ -507,7 +485,7 @@ Production environment settings include:
 
 Deploy or update an already configured server:
 
-``` bash
+```bash
 git pull --ff-only origin main
 sudo docker compose -f compose.yaml -f compose.production.yaml up -d --build
 sudo docker compose -f compose.yaml -f compose.production.yaml ps
@@ -515,9 +493,9 @@ sudo docker compose -f compose.yaml -f compose.production.yaml ps
 
 For changes limited to the web application, rebuilding just the web service is possible; shared dependency, settings or Celery task changes may also require rebuilding the worker.
 
-Certbot’s automatic renewal was tested using `certbot renew --dry-run`. An executable deploy hook validates and reloads Nginx after certificate renewal.
+Certbot's automatic renewal was tested using `certbot renew --dry-run`. An executable deploy hook validates and reloads Nginx after certificate renewal.
 
-------------------------------------------------------------------------
+---
 
 ## Security
 
@@ -529,20 +507,20 @@ Certbot’s automatic renewal was tested using `certbot renew --dry-run`. An exe
 
 Never commit `.env`, private keys, credentials or database dumps. Use strong administrator passwords and restrict SSH access. Do not enable debug mode on a public production server.
 
-------------------------------------------------------------------------
+---
 
 ## Automated Testing
 
 Run the test suite against a separately created test database:
 
-``` bash
+```bash
 python manage.py check
 python manage.py test
 ```
 
 Or with Docker:
 
-``` bash
+```bash
 docker compose exec web python manage.py test
 ```
 
@@ -552,7 +530,7 @@ Tests cover application behaviour, authentication, permission checks, recipe ima
 
 Additional deployment checks:
 
-``` bash
+```bash
 sudo docker compose -f compose.yaml -f compose.production.yaml exec web python manage.py check --deploy
 
 sudo docker compose -f compose.yaml -f compose.production.yaml exec web python -m pip check
@@ -560,13 +538,13 @@ sudo docker compose -f compose.yaml -f compose.production.yaml exec web python -
 sudo docker compose -f compose.yaml -f compose.production.yaml exec worker celery -A cooklistry_advanced inspect ping
 ```
 
-------------------------------------------------------------------------
+---
 
 ## Database Backup & Restore
 
 PostgreSQL custom-format backups can be created from the production server. The following example restricts permissions before writing the file:
 
-``` bash
+```bash
 mkdir -p "$HOME/backups"
 chmod 700 "$HOME/backups"
 umask 077
@@ -582,7 +560,7 @@ Always test restoration in a separate database before attempting production reco
 
 PostgreSQL dumps include database records and media references, but not the actual Cloudinary images, Redis data, environment files or TLS certificates. These need separate protection as appropriate.
 
-------------------------------------------------------------------------
+---
 
 ## Author & Credits
 
