@@ -182,6 +182,6 @@ RecipeIngredientFormSet = inlineformset_factory(
     RecipeIngredient,
     form=RecipeIngredientForm,
     formset=BaseRecipeIngredientFormSet,
-    extra=3,
+    extra=1,
     can_delete=True,
 )

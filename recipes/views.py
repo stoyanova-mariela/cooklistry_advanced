@@ -159,7 +159,9 @@ class RecipeUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         if 'ingredient_formset' not in context:
-            context['ingredient_formset'] = RecipeIngredientFormSet(instance=self.object)
+            formset = RecipeIngredientFormSet(instance=self.object)
+            formset.extra = 0
+            context['ingredient_formset'] = formset
         return context
 
     def post(self, request, *args, **kwargs):
