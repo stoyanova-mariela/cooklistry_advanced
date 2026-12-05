@@ -1,6 +1,6 @@
 from django.contrib import admin
 from recipes.models import Category, Recipe, RecipeIngredient
-from recipes.forms import RecipeIngredientFormSet
+from recipes.forms import RecipeIngredientFormSet, RecipeAdminForm
 
 
 @admin.register(Category)
@@ -20,6 +20,8 @@ class RecipeIngredientInline(admin.TabularInline):
 
 @admin.register(Recipe)
 class RecipeAdmin(admin.ModelAdmin):
+    form = RecipeAdminForm
+
     list_display = (
         'title',
         'category',

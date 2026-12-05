@@ -28,6 +28,7 @@ class RecipeForm(forms.ModelForm):
         model = Recipe
         fields = [
             'title',
+            'image',
             'description',
             'instructions',
             'preparation_time',
@@ -38,6 +39,7 @@ class RecipeForm(forms.ModelForm):
 
         widgets = {
             'title': forms.TextInput(attrs={'placeholder': 'Enter recipe name', 'class': 'form-control',}),
+            'image': forms.ClearableFileInput(attrs={'class': 'form-control', 'accept': 'image/*',}),
             'description': forms.Textarea(attrs={'placeholder': 'Enter a short description', 'rows': 3, 'class': 'form-control',}),
             'instructions': forms.Textarea(attrs={'placeholder': 'Enter cooking instructions', 'rows': 5, 'class': 'form-control',}),
             'preparation_time': forms.NumberInput(attrs={'placeholder': 'Preparation time in minutes', 'min': 1, 'class': 'form-control',}),
@@ -48,6 +50,7 @@ class RecipeForm(forms.ModelForm):
 
         labels = {
             'title': 'Recipe Name',
+            'image': 'Recipe Image',
             'instructions': 'Cooking Instructions',
             'preparation_time': 'Preparation Time (minutes)',
             'servings': 'Number of Servings',
@@ -55,6 +58,7 @@ class RecipeForm(forms.ModelForm):
         }
 
         help_texts = {
+            'image': 'Optional recipe image. Maximum file size: 5 MB.',
             'instructions': 'Maximum 1000 characters.',
             'preparation_time': 'Enter the time in minutes.',
         }
@@ -79,6 +83,30 @@ class RecipeForm(forms.ModelForm):
             raise forms.ValidationError('Recipe name must contain at least 3 characters.')
 
         return title
+
+    def clean_image(self):
+        image = self.cleaned_data.get('image')
+        uploaded_image = self.files.get(self.add_prefix('image'))
+
+        if uploaded_image and uploaded_image.size > 5 * 1024 * 1024:
+            raise forms.ValidationError('Recipe image must not exceed 5 MB.')
+
+        return image
+
+
+class RecipeAdminForm(forms.ModelForm):
+    class Meta:
+        model = Recipe
+        fields = '__all__'
+
+    def clean_image(self):
+        image = self.cleaned_data.get('image')
+        uploaded_image = self.files.get(self.add_prefix('image'))
+
+        if uploaded_image and uploaded_image.size > 5 * 1024 * 1024:
+            raise forms.ValidationError('Recipe image must not exceed 5 MB.')
+
+        return image
 
 
 class RecipeIngredientForm(forms.ModelForm):

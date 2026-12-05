@@ -23,8 +23,9 @@ class RecipeSerializer(serializers.ModelSerializer):
     category = CategorySerializer(read_only=True)
     recipe_ingredients = RecipeIngredientSerializer(read_only=True, many=True)
     difficulty = serializers.CharField(source='get_difficulty_display', read_only=True)
+    image = serializers.ImageField(read_only=True, use_url=True)
 
     class Meta:
         model = Recipe
-        fields = ('id', 'title', 'description', 'instructions', 'preparation_time', 'servings', 'difficulty', 'owner', 'category', 'recipe_ingredients', 'created_at')
+        fields = ('id', 'title', 'image', 'description', 'instructions', 'preparation_time', 'servings', 'difficulty', 'owner', 'category', 'recipe_ingredients', 'created_at')
         read_only_fields = fields

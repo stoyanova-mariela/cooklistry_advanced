@@ -30,6 +30,7 @@ class Recipe(models.Model):
 
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='recipes', null=True, blank=True,)
     title = models.CharField(max_length=100)
+    image = models.ImageField(upload_to='recipes/', blank=True,)
     description = models.TextField(blank=True, validators=[MaxLengthValidator(300)])
     instructions = models.TextField(validators=[MaxLengthValidator(1000)])
     preparation_time = models.PositiveIntegerField(validators=[MinValueValidator(1)])
