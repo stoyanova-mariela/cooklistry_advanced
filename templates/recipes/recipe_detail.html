@@ -175,7 +175,10 @@
                         {% endif %}
                     {% else %}
                         <p class="text-muted">
-                            Log in to leave a review.
+                            <a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}" class="text-success fw-semibold">
+                                Log in
+                            </a>
+                            to leave a review.
                         </p>
                     {% endif %}
 
